@@ -144,17 +144,32 @@ UniFi Proxy готов к работе, но для осуществления �
 
 Вторым по сложности стоит использование специальной утилиты [unifi_proxy_get](https://raw.githubusercontent.com/zbx-sadman/unifi_proxy/master/src/unifi_proxy_get.c):
 
-    unifi_proxy_get.c 127.0.0.1 7777 "discovery,uap"
+    ./unifi_proxy_get 127.0.0.1 7777 "discovery,uap"
 
 Сложность заключается в том, что ее нужно предварительно откомпилировать: `gcc gcc unifi_proxy_get.c -o unifi_proxy_get`.
 
 ## Интеграция с системой мониторинга
 ### Zabbix
-Как и в случае с UniFi Miner, Proxy может быть интегрирован в Zabbix с помощью директивы UserParameter, используемой агентом Zabbix:
+Как и в случае с UniFi Miner, Proxy может быть интегрирован в Zabbix с помощью директивы UserParameter, используемой агентом Zabbix (выберите что-то одно):
 
-   # (1) Для использования совместно с netcat
-   UserParameter=unifi.proxy[*],echo "$1,$2,$3,$4,$5,$6,$7,$8,$9" | nc 127.0.0.1 7777
+    # (1) Для использования совместно с netcat
+    UserParameter=unifi.proxy[*],echo "$1,$2,$3,$4,$5,$6,$7,$8,$9" | nc 127.0.0.1 7777
 
-   # (2) Для использования совместно с unifi_proxy_get
-   #UserParameter=unifi.proxy[*], /usr/local/bin/zabbix/unifi_proxy_get 127.0.0.1 7777 "$1,$2,$3,$4,$5,$6,$7,$8,$9"
+    # (2) Для использования совместно с unifi_proxy_get
+    UserParameter=unifi.proxy[*], /usr/local/bin/zabbix/unifi_proxy_get 127.0.0.1 7777 "$1,$2,$3,$4,$5,$6,$7,$8,$9"
 
+Однако, для UniFi Proxy существует и третий способ, обладающий наиболее высокой скоростью - с применением загружаемого модуля Zabbix. Для этого необходимо:
+1. Загрузить исходные коды Zabbix и распаковать их;
+2. Выполнить команду `./configure` без каких-либо опций. В итоге, при успешном завершении, будут созданы несколько необходимых для дальнейшей работы файлов;
+3. Создать в дереве исходных кодов каталог _src/modules/unifi_;
+4. Поместить в _src/modules/unifi_ файлы [_Makefile_](https://raw.githubusercontent.com/zbx-sadman/unifi_proxy/master/src/zbx_unifi/Makefile) и [_unifi.c_](https://raw.githubusercontent.com/zbx-sadman/unifi_proxy/master/src/zbx_unifi/unifi.c)
+5. Перейти в созданный каталог и выполнить команду `make`;
+6. Созданный на предыдущем шаге бинарный файл _unifi.so_ поместить в каталог, который задан директивой _LoadModulePath_ в конфигурационном файле Zabbix-агента и подключить его директивой _LoadModule=unifi.so_;
+7. Поместить в каталог _LoadModulePath_ конфигурационный файл загружаемого модуля - [unifi.conf](https://raw.githubusercontent.com/zbx-sadman/unifi_proxy/master/usr/local/lib/unifi.conf);
+8. Внести в него изменения, указав в директивах _UniFiProxyServer_ и _UniFiProxyPort_ актуальные данные;
+9. При необходимости сделать владельцем файлов _unifi.so_ и _unifi.conf_ пользователя, под учетной записью которого работает Zabbix-агент;
+10. Перезапустить Zabbix-агент;
+11. Проверить работу модуля командой: `zabbix_agentd -t "unifi.proxy[discovery,wlan]"`;
+12. В случае успеха - применять данный ключ в элементах данных Zabbix, изменяя параметры в соответствии с поставленной задачей.
+
+Заметьте, что данный загружаемый модуль можно применять как для Zabbix-агента, так и для Zabbix-сервера. Последовательность действий в последнем случае аналогична, за исключением п.11 - проверить работу модуля можно лишь использовав его в элементе данных.
