@@ -7,8 +7,6 @@
 * Использование
 * Интеграция с системой мониторинга
    - Zabbix
-* Советы
-* Решение проблем
 
 ## Обзор
 UniFi Proxy - это TCP-сервер, основанный на коде [UniFi Miner](https://github.com/zbx-sadman/unifi_miner), который помогает передать в систему мониторинга (Zabbix) оперативные данные - показатели и настройки, полученные от контроллера UniFi через API, предоставленный компанией Ubiquiti. Протокол Zabbix Low-level Discovery (LLD) поддерживается. 
@@ -159,13 +157,14 @@ UniFi Proxy готов к работе, но для осуществления �
     UserParameter=unifi.proxy[*], /usr/local/bin/zabbix/unifi_proxy_get 127.0.0.1 7777 "$1,$2,$3,$4,$5,$6,$7,$8,$9"
 
 Однако, для UniFi Proxy существует и третий способ, обладающий наиболее высокой скоростью - с применением загружаемого модуля Zabbix. Для этого необходимо:
+
 1. Загрузить исходные коды Zabbix и распаковать их;
 2. Выполнить команду `./configure` без каких-либо опций. В итоге, при успешном завершении, будут созданы несколько необходимых для дальнейшей работы файлов;
 3. Создать в дереве исходных кодов каталог _src/modules/unifi_;
 4. Поместить в _src/modules/unifi_ файлы [_Makefile_](https://raw.githubusercontent.com/zbx-sadman/unifi_proxy/master/src/zbx_unifi/Makefile) и [_unifi.c_](https://raw.githubusercontent.com/zbx-sadman/unifi_proxy/master/src/zbx_unifi/unifi.c)
 5. Перейти в созданный каталог и выполнить команду `make`;
 6. Созданный на предыдущем шаге бинарный файл _unifi.so_ поместить в каталог, который задан директивой _LoadModulePath_ в конфигурационном файле Zabbix-агента и подключить его директивой _LoadModule=unifi.so_;
-7. Поместить в каталог _LoadModulePath_ конфигурационный файл загружаемого модуля - [unifi.conf](https://raw.githubusercontent.com/zbx-sadman/unifi_proxy/master/usr/local/lib/unifi.conf);
+7. Поместить в _LoadModulePath_ конфигурационный файл загружаемого модуля - [unifi.conf](https://raw.githubusercontent.com/zbx-sadman/unifi_proxy/master/usr/local/lib/unifi.conf);
 8. Внести в него изменения, указав в директивах _UniFiProxyServer_ и _UniFiProxyPort_ актуальные данные;
 9. При необходимости сделать владельцем файлов _unifi.so_ и _unifi.conf_ пользователя, под учетной записью которого работает Zabbix-агент;
 10. Перезапустить Zabbix-агент;
