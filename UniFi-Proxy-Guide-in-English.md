@@ -13,7 +13,7 @@ UniFi Proxy - is a TCP server written in Perl and based on the UniFi Miner code,
 
 The time spended to request, measured on a small 6th access points installation, listed in the following table:
 
-| Miner 1.0.0 (без PPerl) | Miner 1.0.0 (PPerl) | Proxy (netcat) | Proxy (unifi_proxy_get) | Proxy (unifi.so) |
+| Miner 1.0.0 (w/o PPerl) | Miner 1.0.0 (PPerl) | Proxy (netcat) | Proxy (unifi_proxy_get) | Proxy (unifi.so) |
 |-------------------------|---------------------|----------------|-------------------------|------------------|
 | ~0m0.056s               | ~0m0.023s           | ~0m0.005s      |  ~0m0.003s              |  ~0m0.006s       |
 
