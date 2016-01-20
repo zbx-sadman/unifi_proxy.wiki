@@ -41,7 +41,7 @@ UniFi Proxy - это TCP-сервер, основанный на коде [UniFi
 Установка UniFi Proxy немного сложнее, чем установка Miner:
 
 1. Получить ПО с сайта GitHub: `git clone https://github.com/zbx-sadman/unifi_proxy`;
-2. Установить необходимые модули Perl. Для этого можно воспользоваться как штатным средством Perl - `cpan Data::Dumper JSON::XS IO::Socket::SSL LWP Time::HiRes`, так и пакетным менеджером вашей ОС - `aptitude install libjson-xs-perl libwww-perl libio-socket-ssl-perl libdata-dumper-simple-perl libtime-hires-perl`;
+2. Установить необходимые модули Perl. Для этого можно воспользоваться как штатным средством Perl - `cpan JSON::XS IO::Socket::SSL LWP Data::Dumper Time::HiRes`, так и пакетным менеджером вашей ОС - `aptitude install libjson-xs-perl libwww-perl libio-socket-ssl-perl libdata-dumper-simple-perl libtime-hires-perl`;
 3. Выставить необходимый для выполнения Perl-сценария режим доступа к файлу: `chmod 0755 usr/local/sbin/unifi_proxy.pl`
 
 UniFi Proxy готов к работе, но для использования параметров, значения которых должны отличаться от применяемых по умолчанию, необходимо отредактировать конфигурационный файл _etc/unifi_proxy/unifi_proxy.conf_. Отредактированный файл можно расположить в любом удобном для вас месте, указав его расположение с помощью опции командной строки **-C** или изменить путь к нему в переменной CONFIG_FILE_DEFAULT, отредактировав Perl-сценарий. Используемые для определения параметров директивы будут описаны в разделе "Конфигурационный файл".
