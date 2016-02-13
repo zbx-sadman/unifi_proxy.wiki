@@ -163,7 +163,7 @@ Refer to the **-n** option in UniFi Miner Guide for more information.
 ##Script using
 Making query to UniFi Proxy and taking results performed through TCP-session. Query parameters are similar to those used in UniFi Miner, but separated by a comma and listed in a certain order:
   
-    _[action],[object type],[sitename],[key],[id or mac],[null char],[cache max age]_
+    _[action],[object type],[sitename],[key],[id or mac],[null replacer],[cache max age]_
 
 Any parameter is not required and can take the default values, defined in the UniFi Proxy configuration file  If you won't to specify a value for an parameter - just delete it, leaving the framing delimiters - commas.
 
