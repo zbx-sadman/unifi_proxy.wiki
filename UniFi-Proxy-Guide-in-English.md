@@ -163,7 +163,7 @@ Refer to the **-n** option in UniFi Miner Guide for more information.
 ##Script using
 Making query to UniFi Proxy and taking results performed through TCP-session. Query parameters are similar to those used in UniFi Miner, but separated by a comma and listed in a certain order:
   
-    _[action],[object type],[sitename],[key],[id or mac],[cache max age]_
+    _[action],[object type],[sitename],[key],[id or mac],[null char],[cache max age]_
 
 Any parameter is not required and can take the default values, defined in the UniFi Proxy configuration file  If you won't to specify a value for an parameter - just delete it, leaving the framing delimiters - commas.
 
@@ -188,10 +188,10 @@ The difficulty lies in the fact that it must be compiled first:
 As in the case with UniFi Miner, Proxy can be integrated in Zabbix via Agent's directives UserParameter (choose one below):
 
     # (1) Using netcat utility
-    UserParameter=unifi.proxy[*],echo "$1,$2,$3,$4,$5,$6" | nc 127.0.0.1 8448 -q 1
+    UserParameter=unifi.proxy[*],echo "$1,$2,$3,$4,$5,$6,$7" | nc 127.0.0.1 8448 -q 1
 
     # (2) Using unifi_proxy_get utility
-    UserParameter=unifi.proxy[*], /usr/local/bin/zabbix/unifi_proxy_get 127.0.0.1 8448 "$1,$2,$3,$4,$5,$6"
+    UserParameter=unifi.proxy[*], /usr/local/bin/zabbix/unifi_proxy_get 127.0.0.1 8448 "$1,$2,$3,$4,$5,$6,$7"
 
 However, there is a third way with UniFi Proxy, which offer the highest speed and made minimal load on the system - using a loadable module Zabbix. To use it, you must:
 
