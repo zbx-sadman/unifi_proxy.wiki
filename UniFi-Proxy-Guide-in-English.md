@@ -18,10 +18,9 @@ The time spended to request, measured on a small 6th access points installation,
 | ~0m0.056s               | ~0m0.023s           | ~0m0.005s      |  ~0m0.003s              |  ~0m0.006s       |
 
 **Note**: All runs, except for the _unifi.so_ configuration, performed from the command line. 
-The run time of the _unifi.so_ module include start & runtime overhead of _zabbix_agentd / zabbix_get_ utilities. In case with module, that already loaded in memory, this time will be much less - specially testing utility reach the speed ~1,000 requests per second. Request parameters: _-a sum -s default -o uap -k vap_table.[is_guest=1].is_guest_ for Miner and _sum,uap,default,vap_table.[is_guest=1].is_guest_ for Proxy.
+The run time of the _unifi.so_ module include start & runtime overhead of _zabbix_agentd / zabbix_get_ utilities. In case with module, that already loaded in memory, this time will be much less - specially testing utility reach the speed ~1,000 requests per second. Request parameters: _-a sum -s default -o uap -k vap\_table.[is\_guest=1].is\_guest_ for Miner and _sum,uap,default,vap\_table.[is\_guest=1].is\_guest_ for Proxy.
 
-Through UniFi Proxy and UniFi Miner conceptual proximity, this guide will consider the Proxy's specific questions only. Answers to most questions can be found in the UniFi Miner guide.
-Also, UniFi Miner recommended for testing and debugging purposes, as well as testing the connection settings to the UniFi controller before using them with UniFi Proxy.
+Through UniFi Proxy and UniFi Miner conceptual proximity, this guide will consider the Proxy's specific questions only. Answers to most questions can be found in the [UniFi Miner guide](https://github.com/zbx-sadman/unifi_miner/wiki/UniFi-Miner-guide-in-English). Also, UniFi Miner recommended to testing the connection to the UniFi controller, test and debug queries before using them in UniFi Proxy.
 
 The practical result of cooperation UniFi Proxy and Zabbix is a graph like shown below.
 
@@ -107,7 +106,7 @@ To achieve maximum efficiency in the use of the cache, I recommend use RAM-disk 
 #####CacheMaxAge [ _60_ ]
 The maximum "age" of cache files in seconds.
 
-When exceeding this age detected - the data are updated by the request to the UniFi controller. A _0_ value is disables the cache processes for queries that not contain non-zero value into _cache max age_ field.
+When exceeding this age detected - the data are updated by the request to the UniFi controller. A _0_ value is disables the cache processes for queries that not contain non-zero value into request's _cache\_max\_age_ parameter.
 
 Refer to the **-c** option in UniFi Miner Guide for the cache process information.
 
@@ -163,7 +162,7 @@ Refer to the **-n** option in UniFi Miner Guide for more information.
 ##Script using
 Making query to UniFi Proxy and taking results performed through TCP-session. Query parameters are similar to those used in UniFi Miner, but separated by a comma and listed in a certain order:
   
-    _[action],[object type],[sitename],[key],[id or mac],[null replacer],[cache max age]_
+    _[action],[object_type],[sitename],[key],[id or mac],[null_replacer],[cache_max_age]_
 
 Any parameter is not required and can take the default values, defined in the UniFi Proxy configuration file  If you won't to specify a value for an parameter - just delete it, leaving the framing delimiters - commas.
 
