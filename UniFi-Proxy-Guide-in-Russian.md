@@ -193,7 +193,7 @@ IP-адрес, к которому должен быть привязан сер
 1. Загрузить исходные коды Zabbix и распаковать их;
 2. Выполнить команду `./configure` в дереве исходных кодов Zabbix без каких-либо опций. В итоге, при успешном завершении, будут созданы несколько программных файлов, необходимых для дальнейшей работы;
 3. Создать в дереве исходных кодов каталог _src/modules/unifi_;
-4. Поместить в _src/modules/unifi_ файлы [_Makefile_](https://raw.githubusercontent.com/zbx-sadman/unifi_proxy/master/src/zbx_unifi/Makefile) и [_unifi.c_](https://raw.githubusercontent.com/zbx-sadman/unifi_proxy/master/src/zbx_unifi/unifi.c)
+4. Поместить в _src/modules/unifi_ файлы _Makefile_ и _unifi.c_ предназначенные для вашей версии Zabbix;
 5. Перейти в созданный каталог и выполнить команду `make`;
 6. Созданный на предыдущем шаге бинарный файл _unifi.so_ перенести в каталог, который задан директивой _LoadModulePath_ в конфигурационном файле Zabbix-агента и подключить его директивой _LoadModule=unifi.so_;
 7. Поместить в _LoadModulePath_ конфигурационный файл загружаемого модуля - [unifi.conf](https://raw.githubusercontent.com/zbx-sadman/unifi_proxy/master/usr/local/lib/unifi.conf);
