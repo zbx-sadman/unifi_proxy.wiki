@@ -197,6 +197,7 @@ However, there is a third way with UniFi Proxy, which offer the highest speed an
 1. Download the source code Zabbix to linux box and unzip them;
 2. Execute the `./configure` command into Zabbix source tree without any options. Some program files that needed for further work must be created;
 3. Make directory _src/modules/unifi_ into the source tree;
+4. Place to _src/modules/unifi_ файлы [_Makefile_](https://github.com/zbx-sadman/unifi_proxy/tree/master/src/modules) and [_unifi.c_](https://github.com/zbx-sadman/unifi_proxy/tree/master/src/modules) files, that designed for your Zabbix release;
 4. Place to src/modules/unifi [_Makefile_](https://raw.githubusercontent.com/zbx-sadman/unifi_proxy/master/src/zbx_unifi/Makefile) and [_unifi.c_](https://raw.githubusercontent.com/zbx-sadman/unifi_proxy/master/src/zbx_unifi/unifi.c) files;
 5. Run the `make` command in the newly created directory;
 6. Move created on the previous step binary file _unifi.so_ to the directory that is specified in the directive _LoadModulePath_ inside Zabbix-agent configuration file, and plug in module with directive _LoadModule=unifi.so_;
