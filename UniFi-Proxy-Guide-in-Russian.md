@@ -24,12 +24,15 @@ UniFi Proxy - это TCP-сервер, основанный на коде [UniFi
 Практическим итогом взаимодействия UniFi Proxy и Zabbix являются графики, подобные представленным ниже.
 
 Количество клиентов, обслуживаемых точками доступа (UAP)
+
 ![Zabbix: connected clients](http://community.ubnt.com/t5/image/serverpage/image-id/53219iB1CA79D24EFB2BEB/image-size/original)
 
 Траффик в беспроводной сети
+
 ![Zabbix: wireless traffic](http://community.ubnt.com/t5/image/serverpage/image-id/53220i560F367ED5A3F002/image-size/original)
 
 Количество беспроводных точек в пределах сайта, находящихся в определенном состоянии
+
 ![Zabbix: UAPs number](http://community.ubnt.com/t5/image/serverpage/image-id/53221i96063A4C5769E904/image-size/original)
 
 ## Системные требования
@@ -193,7 +196,7 @@ IP-адрес, к которому должен быть привязан сер
 1. Загрузить исходные коды Zabbix и распаковать их;
 2. Выполнить команду `./configure` в дереве исходных кодов Zabbix без каких-либо опций. В итоге, при успешном завершении, будут созданы несколько программных файлов, необходимых для дальнейшей работы;
 3. Создать в дереве исходных кодов каталог _src/modules/unifi_;
-4. Поместить в _src/modules/unifi_ файлы _Makefile_ и _unifi.c_ предназначенные для вашей версии Zabbix;
+4. Поместить в _src/modules/unifi_ файлы [_Makefile_](https://github.com/zbx-sadman/unifi_proxy/tree/master/src/modules) и [_unifi.c_](https://github.com/zbx-sadman/unifi_proxy/tree/master/src/modules) предназначенные для вашей версии Zabbix;
 5. Перейти в созданный каталог и выполнить команду `make`;
 6. Созданный на предыдущем шаге бинарный файл _unifi.so_ перенести в каталог, который задан директивой _LoadModulePath_ в конфигурационном файле Zabbix-агента и подключить его директивой _LoadModule=unifi.so_;
 7. Поместить в _LoadModulePath_ конфигурационный файл загружаемого модуля - [unifi.conf](https://raw.githubusercontent.com/zbx-sadman/unifi_proxy/master/usr/local/lib/unifi.conf);
