@@ -39,7 +39,7 @@ The number of wireless access points within the site on a particular condition
 ##System requirements
 
 1. Linux OS; 
-2. UniFi controller v2, v3, v4. 
+2. UniFi controller v2, v3, v4/v5. 
 
 ##Installation and Setup
 UniFi Proxy installation is a bit more complicated than Miner:
