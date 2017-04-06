@@ -8,7 +8,7 @@
 * Integration to monitoring system
    - Zabbix
 
-##Overview
+## Overview
 UniFi Proxy - is a TCP server written in Perl and based on the UniFi Miner code, which helps delivery to the monitoring system (Zabbix or other, that used shell's utility to taken data - like Cacti) operational data - metrics and settings obtained from the UniFi controller via API, provided by Ubiquiti. Zabbix Low-level Discovery (LLD) protocol are supported.
 
 The time spended to request, measured on a small 6th access points installation, listed in the following table:
@@ -36,12 +36,12 @@ The number of wireless access points within the site on a particular condition
 
 ![Zabbix: UAPs number](http://community.ubnt.com/t5/image/serverpage/image-id/53221i96063A4C5769E904/image-size/original)
 
-##System requirements
+## System requirements
 
 1. Linux OS; 
 2. UniFi controller v2, v3, v4/v5. 
 
-##Installation and Setup
+## Installation and Setup
 UniFi Proxy installation is a bit more complicated than Miner:
 
 1. Get the software from the GitHub: `git clone https://github.com/zbx-sadman/unifi_proxy`;
@@ -50,116 +50,116 @@ UniFi Proxy installation is a bit more complicated than Miner:
 
 UniFi Proxy ready for work, but you must create or edit the configuration file _etc/unifi_proxy/unifi_proxy.conf_ if using the parameters with non-default values is assumed. This file can be placed in any convenient location, with point this location in **-C** command line options or into the CONFIG_FILE_DEFAULT variable inside Perl-script. Configuration file's directives will be described in the "Configuration file" section of this Guide.
 
-##Command line options and runtime control
+## Command line options and runtime control
 Unlike UniFi Miner, Proxy have a few command-line options:
 
      unifi_proxy.pl [-D] [-C /path/to/config/file]
 
 where:
 
-#####-D 
+##### -D 
 Background run (daemon mode) switch.
 
 Using of this option entail deattaching UniFi Proxy process from the console. Otherwise Perl-script will run as usual console program, print debug messages and can be interrupted by _^C_,
 
-#####-C [ _/etc/unifi_proxy/unifi_proxy.conf_ ]
+##### -C [ _/etc/unifi_proxy/unifi_proxy.conf_ ]
 The path to the configuration file.
 
 In addition to command-line options UniFi Proxy system reacts to the TERM signal with stop execution.
 
 Alarm sending can be done with _killall_ utility: `killall -s <SIGNAL> unifi_proxy.pl`
 
-##The configuration file
+## The configuration file
 If you already have used Zabbix, the UniFi Proxy configuration file format will seem very familiar. However, not to be confused Zabbix directives with Proxy directives.
 So, through UniFi Miner gave its program code to Proxy, the majority of Proxy directives mean the same that Miner's command line options and you can refer to its manual for detailed explanations.
 
-#####MaxClients [ _10_ ]
+##### MaxClients [ _10_ ]
 The maximum number of concurrent TCP connections to the UniFi Proxy server.
 
 The directive is similar to the same parameter of the Apache HTTP-server.
 
-#####ListenPort [ _8448_ ]
+##### ListenPort [ _8448_ ]
 The port number to accept incoming connections
 
-#####ListenIP [ _127.0.0.1_ ]
+##### ListenIP [ _127.0.0.1_ ]
 The IP address to listen for incoming connections. IPV6 support is not guaranteed and due to the possibilities of Perl-module IO::Socket::INET.
 
-#####StartServers [ _3_ ]
+##### StartServers [ _3_ ]
 Number of preforked server instances, which accept and process user requests.
 
 This option allows you to speed up the work by parallelizing processes. Similar directive to Apache HTTP-server _StartServers_.
 
 Too big value leads to an increased RAM consumption.
 
-#####MaxRequestsPerChild [ _1024_ ]
+##### MaxRequestsPerChild [ _1024_ ]
 Number of request (open-process-close sessions are consider only), served before preforked server reborn.
 
 This feature allows you to avoid problems with memory leaks due to errors in internal processes. Also, directive similar to the Apache HTTP-server's directive.
 
 Too small value will leads frequent restart of server processes that will increase the load on the system.
 
-#####CacheDir [ _/dev/shm_ ]
+##### CacheDir [ _/dev/shm_ ]
 The location of the cache files store.
 
 To achieve maximum efficiency in the use of the cache, I recommend use RAM-disk as cache store.
 
-#####CacheMaxAge [ _60_ ]
+##### CacheMaxAge [ _60_ ]
 The maximum "age" of cache files in seconds.
 
 When exceeding this age detected - the data are updated by the request to the UniFi controller. A _0_ value is disables the cache processes for queries that not contain non-zero value into request's _cache\_max\_age_ parameter.
 
 Refer to the **-c** option in UniFi Miner Guide for the cache process information.
 
-#####UniFiLocation [ _https://localhost:8443_ ]
+##### UniFiLocation [ _https://localhost:8443_ ]
 Controller interface location.
 
 Refer to the **-l** option in UniFi Miner Guide for more information.
 
-#####UniFiVersion [ _v4_ ]
+##### UniFiVersion [ _v4_ ]
 UniFi controller version.
 
 Refer to the **-v** option in UniFi Miner Guide for more information.
 
-#####UniFiUser [ _admin_ ]
+##### UniFiUser [ _admin_ ]
 Account name, which used to the access to the API controller.
 
 Refer to the **-u** option in UniFi Miner Guide for more information.
 
-#####UniFiPass [ _ubnt_ ]
+##### UniFiPass [ _ubnt_ ]
 Password of account, which used to the access to the API controller.
 
 Refer to the **-p** option in UniFi Miner Guide for more information.
 
-#####DebugLevel [ _0_ ]
+##### DebugLevel [ _0_ ]
 Debugging verbosity.
 
 Please note that the value other than 0, significantly increases the response time.
 
 Refer to the **-d** option in UniFi Miner Guide for more information.
 
-#####Action [ _discovery_ ]
+##### Action [ _discovery_ ]
 The group operation or action applied to the object for which they is not explicitly specified.
 
 Refer to the **-a** option in UniFi Miner Guide for more information.
 
-#####ObjectType [ _wlan_ ]
+##### ObjectType [ _wlan_ ]
 The type of object to which the group operation or action applied, if its not explicitly defined.
 
 Refer to the **-o** option in UniFi Miner Guide for more information.
 
-#####SiteName [ _default_ ]
+##### SiteName [ _default_ ]
 Default site name.
 
 UniFi site name, used in the case if its not specified in the query.
 
 Refer to the **-s** option in UniFi Miner Guide for more information.
 
-#####NullChar [ _''_ ]
+##### NullChar [ _''_ ]
 Substitute for null-value of result.
 
 Refer to the **-n** option in UniFi Miner Guide for more information.
 
-##Script using
+## Script using
 Making query to UniFi Proxy and taking results performed through TCP-session. Query parameters are similar to those used in UniFi Miner, but separated by a comma and listed in a certain order:
   
     _[action],[object_type],[sitename],[key],[id or mac],[null_replacer],[cache_max_age]_
