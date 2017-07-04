@@ -50,6 +50,8 @@ UniFi Proxy installation is a bit more complicated than Miner:
 
 UniFi Proxy ready for work, but you must create or edit the configuration file _etc/unifi_proxy/unifi_proxy.conf_ if using the parameters with non-default values is assumed. This file can be placed in any convenient location, with point this location in **-C** command line options or into the CONFIG_FILE_DEFAULT variable inside Perl-script. Configuration file's directives will be described in the "Configuration file" section of this Guide.
 
+Note that since version 1.3.4 you can specify which JSON backend should be used: [https://metacpan.org/pod/JSON#CHOOSING-BACKEND](https://metacpan.org/pod/JSON#CHOOSING-BACKEND). Also, the module IO::Socket::IP, applied in the same version supports the IPv6 protocol.
+
 ## Command line options and runtime control
 Unlike UniFi Miner, Proxy have a few command-line options:
 
@@ -82,7 +84,7 @@ The directive is similar to the same parameter of the Apache HTTP-server.
 The port number to accept incoming connections
 
 ##### ListenIP [ _127.0.0.1_ ]
-The IP address to listen for incoming connections. IPV6 support is not guaranteed and due to the possibilities of Perl-module IO::Socket::INET.
+The IP address to listen for incoming connections. Work in IPv6 networks has not been tested, but the IO::Socket::IP Perl module supports this protocol.
 
 ##### StartServers [ _3_ ]
 Number of preforked server instances, which accept and process user requests.
