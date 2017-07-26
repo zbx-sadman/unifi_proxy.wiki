@@ -45,7 +45,7 @@ The number of wireless access points within the site on a particular condition
 UniFi Proxy installation is a bit more complicated than Miner:
 
 1. Get the software from the GitHub: `git clone https://github.com/zbx-sadman/unifi_proxy`;
-2. Install necessary Perl modules. You can use Perl tools - `cpan JSON::XS IO::Socket::SSL LWP Data::Dumper Time::HiRes` or the package manager of your operating system - `aptitude install libjson-xs-perl libwww-perl libio-socket-ssl-perl libdata-dumper-simple-perl libtime-hires-perl`;
+2. Install necessary Perl modules. You can use Perl tools - `cpan JSON JSON::XS IO::Socket::SSL LWP Data::Dumper Time::HiRes` or the package manager of your operating system - `aptitude install libjson-perl libjson-xs-perl libwww-perl libio-socket-ssl-perl libdata-dumper-simple-perl libtime-hires-perl`;
 3. Make Perl-script executable: `chmod 0755 usr/local/sbin/unifi_proxy.pl`
 
 UniFi Proxy ready for work, but you must create or edit the configuration file _etc/unifi_proxy/unifi_proxy.conf_ if using the parameters with non-default values is assumed. This file can be placed in any convenient location, with point this location in **-C** command line options or into the CONFIG_FILE_DEFAULT variable inside Perl-script. Configuration file's directives will be described in the "Configuration file" section of this Guide.
