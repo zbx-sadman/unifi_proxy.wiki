@@ -39,7 +39,7 @@ The number of wireless access points within the site on a particular condition
 ## System requirements
 
 1. Linux OS; 
-2. UniFi controller v2, v3, v4/v5. 
+2. UniFi controller v2, v3, v4, v5. 
 
 ## Installation and Setup
 UniFi Proxy installation is a bit more complicated than Miner:
@@ -117,7 +117,7 @@ Controller interface location.
 
 Refer to the **-l** option in UniFi Miner Guide for more information.
 
-##### UniFiVersion [ _v4_ ]
+##### UniFiVersion [ _v5_ ]
 UniFi controller version.
 
 Refer to the **-v** option in UniFi Miner Guide for more information.
@@ -168,7 +168,7 @@ Making query to UniFi Proxy and taking results performed through TCP-session. Qu
 
 Any parameter is not required and can take the default values, defined in the UniFi Proxy configuration file  If you won't to specify a value for an parameter - just delete it, leaving the framing delimiters - commas.
 
-Notice that into the _id_ field you can specify the object's internal ID or MAC-address of UniFi network device. MAC can be used only with UniFi controller v4, and in that case request can be done faster.
+Notice that into the _id_ field you can specify the object's internal ID or MAC-address of UniFi network device. MAC can be used only with UniFi controller _v4_, and in that case request can be done faster.
 
 The easiest way to make a request to the UniFi Proxy is using _netcat_ utility:
 
