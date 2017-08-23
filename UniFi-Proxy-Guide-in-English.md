@@ -209,4 +209,4 @@ However, there is a third way with UniFi Proxy, which offer the highest speed an
 11. Check the module worked: `zabbix_agentd -t "unifi.proxy[discovery,wlan]"`;
 12. On success - use the key into Zabbix's data elements with suitable parameter values.
 
-Note that the loadable module may be used for both Zabbix-agent and Zabbix-server. The sequence of steps for preparing to use _unifi.so_ with Zabbix-server is similar, except step 11 - checking of the module work can be done with data element only;
+Note that the loadable module may be used for both Zabbix-agent and Zabbix-server. The sequence of steps for preparing to use _unifi.so_ with Zabbix-server is similar, except step 11 - checking of the module work can be done with using in Data Item only.
