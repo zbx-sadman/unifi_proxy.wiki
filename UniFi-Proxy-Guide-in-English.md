@@ -139,6 +139,11 @@ Please note that the value other than 0, significantly increases the response ti
 
 Refer to the **-d** option in UniFi Miner Guide for more information.
 
+##### JsonOutput[ _pretty_ ]
+JSON stringify method
+
+Refer to: **-j** command line option description in the UniFi Miner 1.3.0 Guide
+
 ##### Action [ _discovery_ ]
 The group operation or action applied to the object for which they is not explicitly specified.
 
