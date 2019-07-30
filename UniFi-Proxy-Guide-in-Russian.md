@@ -25,15 +25,11 @@ UniFi Proxy - это TCP-сервер, основанный на коде [UniFi
 
 Количество клиентов, обслуживаемых точками доступа (UAP)
 
-![Zabbix: connected clients](http://community.ubnt.com/t5/image/serverpage/image-id/53219iB1CA79D24EFB2BEB/image-size/original)
+![Zabbix: connected clients](https://img.community.ui.com/e77102fc-033a-4e4f-8823-9cb6f47a26b3/comments/73f2abb7-e482-4483-a234-d36a021d5511/b8a81c88-61cf-4518-928a-b889e2efbd53)
 
 Траффик в беспроводной сети
 
-![Zabbix: wireless traffic](http://community.ubnt.com/t5/image/serverpage/image-id/53220i560F367ED5A3F002/image-size/original)
-
-Количество беспроводных точек в пределах сайта, находящихся в определенном состоянии
-
-![Zabbix: UAPs number](http://community.ubnt.com/t5/image/serverpage/image-id/53221i96063A4C5769E904/image-size/original)
+![Zabbix: wireless traffic](https://img.community.ui.com/e77102fc-033a-4e4f-8823-9cb6f47a26b3/comments/73f2abb7-e482-4483-a234-d36a021d5511/74e1ab61-8e7e-42a2-90e5-0033362f08d6)
 
 ## Системные требования
 
@@ -137,6 +133,11 @@ IP-адрес, к которому должен быть привязан сер
 Обратите внимание на то, что значение данной директивы, отличное от 0, значительно увеличивает время выдачи результата.  
 
 Обратитесь к описанию опции **-d** в руководстве по UniFi Miner для получения подробной информации.
+
+##### JsonOutput[ _pretty_ ]
+Метод преобразования JSON-объекта в текст.
+
+Обратитесь к описанию опции **-j** в руководстве по UniFi Miner для получения подробной информации.
 
 ##### Action [ _discovery_ ]
 Групповая операция или действие, применяемая к объектам, для которых она(оно) явным образом не указана.
