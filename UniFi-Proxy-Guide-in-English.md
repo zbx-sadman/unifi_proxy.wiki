@@ -26,12 +26,11 @@ The practical result of cooperation UniFi Proxy and Zabbix is a graph like shown
 
 The number of clients served by the access points (UAP)
 
-
-![Zabbix: connected clients](http://community.ubnt.com/t5/image/serverpage/image-id/53219iB1CA79D24EFB2BEB/image-size/original)
+![Zabbix: connected clients](https://user-images.githubusercontent.com/12827470/110085257-f2b3ac00-7da1-11eb-9e31-b772015dbbf7.png)
 
 Wireless network traffic
 
-![Zabbix: wireless traffic](http://community.ubnt.com/t5/image/serverpage/image-id/53220i560F367ED5A3F002/image-size/original)
+![Zabbix: wireless traffic](https://user-images.githubusercontent.com/12827470/110085376-14ad2e80-7da2-11eb-8065-7b40d521822d.png)
 
 The number of wireless access points within the site on a particular condition
 
