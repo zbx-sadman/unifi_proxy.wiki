@@ -25,11 +25,13 @@ UniFi Proxy - это TCP-сервер, основанный на коде [UniFi
 
 Количество клиентов, обслуживаемых точками доступа (UAP)
 
-![Zabbix: connected clients](https://img.community.ui.com/e77102fc-033a-4e4f-8823-9cb6f47a26b3/comments/73f2abb7-e482-4483-a234-d36a021d5511/b8a81c88-61cf-4518-928a-b889e2efbd53)
+The number of clients served by the access points (UAP)
+
+![Zabbix: connected clients](https://user-images.githubusercontent.com/12827470/110085257-f2b3ac00-7da1-11eb-9e31-b772015dbbf7.png)
 
 Траффик в беспроводной сети
 
-![Zabbix: wireless traffic](https://img.community.ui.com/e77102fc-033a-4e4f-8823-9cb6f47a26b3/comments/73f2abb7-e482-4483-a234-d36a021d5511/74e1ab61-8e7e-42a2-90e5-0033362f08d6)
+![Zabbix: wireless traffic](https://user-images.githubusercontent.com/12827470/110085376-14ad2e80-7da2-11eb-8065-7b40d521822d.png)
 
 ## Системные требования
 
@@ -40,7 +42,7 @@ UniFi Proxy - это TCP-сервер, основанный на коде [UniFi
 Установка UniFi Proxy немного сложнее, чем установка Miner:
 
 1. Получить ПО с сайта GitHub: `git clone https://github.com/zbx-sadman/unifi_proxy`;
-2. Установить необходимые модули Perl. Для этого можно воспользоваться как штатным средством Perl - `cpan JSON JSON::XS IO::Socket::SSL IO::Socket::IP LWP Data::Dumper Time::HiRes`, так и пакетным менеджером вашей ОС - `aptitude install libjson-perl libjson-xs-perl libwww-perl libio-socket-ssl-perl libio-socket-ip-perl libdata-dumper-simple-perl libtime-hires-perl`;
+2. Установить необходимые модули Perl. Для этого можно воспользоваться как штатным средством Perl - `cpan JSON JSON::XS IO::Socket::SSL IO::Socket::IP LWP LWP::Protocol::https Data::Dumper Time::HiRes`, так и пакетным менеджером вашей ОС - `aptitude install libjson-perl libjson-xs-perl libwww-perl liblwp-protocol-https-perl libio-socket-ssl-perl libio-socket-ip-perl libdata-dumper-simple-perl libtime-hires-perl`;
 3. Выставить необходимый для выполнения Perl-сценария режим доступа к файлу: `chmod 0755 usr/local/sbin/unifi_proxy.pl`
 
 UniFi Proxy готов к работе, но для использования параметров, значения которых должны отличаться от применяемых по умолчанию, необходимо отредактировать конфигурационный файл _etc/unifi_proxy/unifi_proxy.conf_. Отредактированный файл можно расположить в любом удобном для вас месте, указав его расположение с помощью опции командной строки **-C** или изменить путь к нему в переменной CONFIG_FILE_DEFAULT, отредактировав Perl-сценарий. Используемые для определения параметров директивы будут описаны в разделе "Конфигурационный файл".
