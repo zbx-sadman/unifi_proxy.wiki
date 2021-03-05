@@ -32,10 +32,6 @@ Wireless network traffic
 
 ![Zabbix: wireless traffic](https://user-images.githubusercontent.com/12827470/110085376-14ad2e80-7da2-11eb-8065-7b40d521822d.png)
 
-The number of wireless access points within the site on a particular condition
-
-![Zabbix: UAPs number](http://community.ubnt.com/t5/image/serverpage/image-id/53221i96063A4C5769E904/image-size/original)
-
 ## System requirements
 
 1. Linux OS; 
